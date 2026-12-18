@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Launch4j 3.50 config - Java 8 version.
+  1) In IntelliJ: Maven > Lifecycle > clean, then package  (creates target\dist\UJP-PPF-XML.jar)
+  2) Launch4j: File > Open > launch4j.xml > Build wrapper  (creates New\UJP-PPF-XML.exe)
+  The exe uses the Java 8 installed on the PC (Oracle Java 8 with JavaFX). Send only the exe.
+  Paths are relative to this file (the Demo_app folder).
+-->
+<launch4jConfig>
+  <dontWrapJar>false</dontWrapJar>
+  <headerType>gui</headerType>
+  <jar>target\dist\UJP-PPF-XML.jar</jar>
+  <outfile>New\UJP-PPF-XML.exe</outfile>
+  <errTitle>UJP PPF XML</errTitle>
+  <cmdLine></cmdLine>
+  <chdir>.</chdir>
+  <priority>normal</priority>
+  <downloadUrl>https://www.java.com/download/</downloadUrl>
+  <supportUrl></supportUrl>
+  <stayAlive>false</stayAlive>
+  <restartOnCrash>false</restartOnCrash>
+  <manifest></manifest>
+  <icon>New\loop-arrow.ico</icon>
+  <jre>
+    <!-- searches JAVA_HOME, PATH, then the Windows registry (installed Java) -->
+    <path>%JAVA_HOME%;%PATH%</path>
+    <requiresJdk>false</requiresJdk>
+    <!-- many older PCs have 32-bit Java 8, so both are allowed -->
+    <requires64Bit>false</requires64Bit>
+    <!-- only Java 8: it has JavaFX built in; Java 9+ does not -->
+    <minVersion>1.8.0</minVersion>
+    <maxVersion>1.8.0_999</maxVersion>
+    <opt>-Dfile.encoding=UTF-8</opt>
+  </jre>
+</launch4jConfig>

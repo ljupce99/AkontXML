@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ListView?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.TitledPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane fx:id="root" xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ljupce.company.mk.demo_app.MainController">
+
+    <!-- ===== горе: избор на фајл ===== -->
+    <top>
+        <VBox spacing="10" styleClass="top-bar">
+            <padding><Insets top="12" right="14" bottom="10" left="14"/></padding>
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <Button text="Отвори Excel..." onAction="#onOpenExcel" styleClass="primary"/>
+                <Button text="Празен Excel шаблон..." onAction="#onCreateTemplate"/>
+                <Label fx:id="sheetLabel" text="Sheet:" visible="false" managed="false"/>
+                <ComboBox fx:id="sheetCombo" prefWidth="200" visible="false" managed="false"/>
+                <Label fx:id="fileLabel" text="Нема избран фајл – избери или довлечи Excel (.xlsx / .xls) тука"
+                       styleClass="file-label"/>
+            </HBox>
+
+            <TitledPane text="Податоци за обврзникот (заглавие) – може да се менуваат" collapsible="false">
+                <GridPane hgap="10" vgap="8">
+                    <columnConstraints>
+                        <ColumnConstraints minWidth="110"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="110"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                        <ColumnConstraints minWidth="90"/>
+                        <ColumnConstraints hgrow="ALWAYS"/>
+                    </columnConstraints>
+
+                    <Label text="ЕДБ *" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="edbField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    <Label text="Назив *" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <TextField fx:id="nameField" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                    <Label text="Сметка (PCA)" GridPane.rowIndex="0" GridPane.columnIndex="4"/>
+                    <TextField fx:id="pcaField" GridPane.rowIndex="0" GridPane.columnIndex="5"/>
+
+                    <Label text="Период од *" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <TextField fx:id="periodFromField" promptText="dd.MM.yyyy" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    <Label text="Период до *" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <TextField fx:id="periodToField" promptText="dd.MM.yyyy" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    <Label text="E-mail *" GridPane.rowIndex="1" GridPane.columnIndex="4"/>
+                    <TextField fx:id="mailField" GridPane.rowIndex="1" GridPane.columnIndex="5"/>
+
+                    <Label text="Контакт" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="contactField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    <Label text="Телефон" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <TextField fx:id="telefonField" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                    <Label text="Коментар" GridPane.rowIndex="2" GridPane.columnIndex="4"/>
+                    <TextField fx:id="commentField" GridPane.rowIndex="2" GridPane.columnIndex="5"/>
+                </GridPane>
+            </TitledPane>
+        </VBox>
+    </top>
+
+    <!-- ===== средина: редови + пораки ===== -->
+    <center>
+        <SplitPane orientation="VERTICAL" dividerPositions="0.68">
+            <padding><Insets left="14" right="14"/></padding>
+            <VBox spacing="4">
+                <Label fx:id="rowsLabel" text="Редови (calculation_detail): 0" styleClass="section-label"/>
+                <TableView fx:id="table" VBox.vgrow="ALWAYS"/>
+            </VBox>
+            <VBox spacing="4">
+                <Label fx:id="messagesLabel" text="Проверка" styleClass="section-label"/>
+                <ListView fx:id="messages" VBox.vgrow="ALWAYS"/>
+            </VBox>
+        </SplitPane>
+    </center>
+
+    <!-- ===== долу: акции ===== -->
+    <bottom>
+        <HBox spacing="10" alignment="CENTER_LEFT" styleClass="bottom-bar">
+            <padding><Insets top="10" right="14" bottom="12" left="14"/></padding>
+            <Label fx:id="statusLabel" text="" styleClass="status"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button fx:id="validateButton" text="Провери" onAction="#onValidate" disable="true"/>
+            <Button fx:id="generateButton" text="Генерирај XML..." onAction="#onGenerateXml"
+                    disable="true" styleClass="primary"/>
+        </HBox>
+    </bottom>
+</BorderPane>
